@@ -1,0 +1,16 @@
+{
+  "name": "anouar-tracker",
+  "version": "1.0.0",
+  "description": "ANOUAR TRACKER: owner-only tracking links with privacy-respecting click analytics",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "set-owner": "node scripts/set-owner.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "UNLICENSED"
+}

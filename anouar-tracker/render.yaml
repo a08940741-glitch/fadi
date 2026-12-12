@@ -1,0 +1,22 @@
+# Render blueprint. The persistent disk needs a paid instance type.
+services:
+  - type: web
+    name: anouar-tracker
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/session
+    envVars:
+      - key: ANOUAR_SECRET
+        generateValue: true
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: anouar-data
+      mountPath: /data
+      sizeGB: 1
