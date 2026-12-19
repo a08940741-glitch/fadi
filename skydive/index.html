@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Skydive — القفز بالمظلة</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a1a2e;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:Tahoma,"Segoe UI",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+  #wrap{position:relative;width:min(100vw,calc(100vh * 420 / 740));aspect-ratio:420/740;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:14px;font-weight:bold;text-shadow:0 1px 3px #000;pointer-events:none}
+  #hud div{background:rgba(0,0,0,.25);padding:4px 10px;border-radius:10px}
+  #warn{position:absolute;top:62px;left:0;right:0;text-align:center;font-size:20px;font-weight:bold;color:#ffd23f;text-shadow:0 2px 4px #000;pointer-events:none;display:none}
+  #pad{position:absolute;bottom:12px;left:10px;right:10px;display:flex;gap:10px;justify-content:center}
+  #pad button{font-family:inherit;border:0;border-radius:14px;background:rgba(255,255,255,.88);color:#0a1a2e;font-size:18px;font-weight:bold;padding:14px 0;box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer}
+  #pad button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  #bl,#br{width:70px}
+  #bo{flex:1;background:#ffb020 !important}
+  #ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,15,30,.55);padding:20px}
+  #ov .card{background:rgba(10,26,46,.92);border:2px solid #ffb020;border-radius:18px;padding:22px 20px;text-align:center;max-width:320px;width:100%}
+  #ov h1{margin:0 0 6px;font-size:30px;letter-spacing:2px;color:#ffb020}
+  #ov h2{margin:0 0 8px;font-size:20px}
+  #ov p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#dbe9ff}
+  #ov button{font-family:inherit;border:0;border-radius:12px;font-size:16px;font-weight:bold;padding:11px 18px;margin:4px;cursor:pointer}
+  #go{background:#ffb020;color:#0a1a2e}
+  #reset{background:transparent;color:#cfe3ff;border:1px solid #cfe3ff !important}
+  .hint{font-size:12px;color:#9cb7d6;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="420" height="740"></canvas>
+
+  <div id="hud">
+    <div>الارتفاع: <span id="h-alt">1000</span> م</div>
+    <div>السرعة: <span id="h-spd">0</span> م/ث</div>
+    <div>النقاط: <span id="h-score">0</span></div>
+  </div>
+  <div id="warn">⚠ افتح المظلة الآن!</div>
+
+  <div id="pad">
+    <button id="bl" aria-label="يسار">◀</button>
+    <button id="bo">☂ افتح المظلة</button>
+    <button id="br" aria-label="يمين">▶</button>
+  </div>
+
+  <div id="ov">
+    <div class="card">
+      <h1>SKYDIVE</h1>
+      <h2 id="ov-title">القفز بالمظلة</h2>
+      <p id="ov-text">اقفز من ارتفاع 1000 متر، وافتح المظلة في الوقت المناسب، واهبط داخل دائرة الهدف.</p>
+      <button id="go">ابدأ القفز</button>
+      <button id="reset" style="display:none">تصفير النتيجة</button>
+      <div class="hint">الكيبورد: ← → للتحريك · مسافة / ↑ لفتح المظلة</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ----- Constants (metres and CSS-free canvas pixels) -----
+  const W = 420, H = 740;
+  const GROUND = H - 80;     // y of the ground line
+  const K = 0.5;             // pixels per metre of altitude
+  const START_ALT = 1000;
+  const FALL_SPEED = 70;     // m/s in freefall
+  const CANOPY_SPEED = 30;   // m/s under canopy
+  const FREE_STEER = 90;     // px/s sideways in freefall
+  const CANOPY_STEER = 55;   // px/s sideways under canopy
+  const BIRD_HIT_PX = 26;
+  const BIRD_PENALTY = 15;
+
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const yOf = alt => GROUND - alt * K;
+
+  // ----- State -----
+  let state = 'ready';       // ready | fall | landed | crashed
+  let p, target, wind, birds = [], clouds = [], msgs = [];
+  let jumpScore = 0, penalty = 0, session = 0;
+  let best = +(localStorage.getItem('skydive-best') || 0);
+  let shake = 0, t = 0;
+  const keys = { l: false, r: false };
+
+  function makeClouds() {
+    clouds = [];
+    for (let i = 0; i < 7; i++) {
+      clouds.push({ x: rnd(0, W), y: rnd(120, GROUND - 260), s: rnd(0.7, 1.4), v: rnd(3, 10) });
+    }
+  }
+
+  function newJump() {
+    p = { x: rnd(W * 0.3, W * 0.7), alt: START_ALT, canopy: false };
+    target = { x: rnd(90, W - 90) };
+    wind = rnd(-40, 40);
+    birds = [];
+    for (let i = 0; i < 5; i++) {
+      birds.push({
+        x: rnd(0, W),
+        alt: rnd(250, 950),
+        v: (Math.random() < 0.5 ? -1 : 1) * rnd(40, 90),
+        hit: false
+      });
+    }
+    penalty = 0;
+    jumpScore = 0;
+    msgs = [];
+  }
+
+  function addMsg(text) { msgs.push({ text, life: 2.2 }); }
+
+  function showOverlay(title, text, btn, showReset) {
+    $('ov-title').textContent = title;
+    $('ov-text').textContent = text;
+    $('go').textContent = btn;
+    $('reset').style.display = showReset ? '' : 'none';
+    $('ov').style.display = 'flex';
+  }
+  function hideOverlay() { $('ov').style.display = 'none'; }
+
+  function startJump() {
+    newJump();
+    state = 'fall';
+    hideOverlay();
+    addMsg('القفز! افتح المظلة قبل الأرض');
+  }
+
+  function openCanopy() {
+    if (state !== 'fall' || p.canopy) return;
+    p.canopy = true;
+    addMsg('☂ انفتحت المظلة');
+  }
+
+  function land() {
+    if (!p.canopy) {
+      state = 'crashed';
+      jumpScore = 0;
+      showOverlay('تحطّمت! 💥', 'لم تفتح المظلة في الوقت المناسب. النقاط: 0 لهذه القفزة.', 'قفزة جديدة', true);
+      return;
+    }
+    const d = Math.abs(p.x - target.x);
+    let base, label;
+    if (d <= 12)      { base = 100; label = 'هبوط مثالي 🎯'; }
+    else if (d <= 35) { base = 60;  label = 'قريب جدًا'; }
+    else if (d <= 70) { base = 30;  label = 'هبوط جيد'; }
+    else              { base = 10;  label = 'بعيد عن الهدف'; }
+    jumpScore = Math.max(0, base - penalty);
+    session += jumpScore;
+    if (session > best) {
+      best = session;
+      localStorage.setItem('skydive-best', String(best));
+    }
+    state = 'landed';
+    showOverlay(
+      label,
+      `حصلت على ${jumpScore} نقطة في هذه القفزة` + (penalty ? ` (خصم اصطدام: ${penalty})` : '') +
+      `.\nمجموع الجلسة: ${session} · الأفضل: ${best}`,
+      'قفزة جديدة',
+      true
+    );
+  }
+
+  function update(dt) {
+    const dir = (keys.l ? -1 : 0) + (keys.r ? 1 : 0);
+    if (p.canopy) {
+      p.alt -= CANOPY_SPEED * dt;
+      p.x += dir * CANOPY_STEER * dt + wind * dt;
+    } else {
+      p.alt -= FALL_SPEED * dt;
+      p.x += dir * FREE_STEER * dt;
+    }
+    p.x = Math.max(20, Math.min(W - 20, p.x));
+
+    for (const b of birds) {
+      b.x += b.v * dt;
+      if (b.x < -20) b.x = W + 20;
+      if (b.x > W + 20) b.x = -20;
+      if (!b.hit) {
+        const dx = p.x - b.x;
+        const dy = (p.alt - b.alt) * K;
+        if (dx * dx + dy * dy < BIRD_HIT_PX * BIRD_HIT_PX) {
+          b.hit = true;
+          penalty += BIRD_PENALTY;
+          shake = 0.25;
+          addMsg(`اصطدام بطائر! -${BIRD_PENALTY}`);
+        }
+      }
+    }
+
+    if (shake > 0) shake -= dt;
+    for (const m of msgs) m.life -= dt;
+    msgs = msgs.filter(m => m.life > 0);
+
+    if (p.alt <= 0) {
+      p.alt = 0;
+      land();
+    }
+  }
+
+  // ----- Drawing -----
+  function drawCloud(x, y, s) {
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.beginPath();
+    ctx.arc(x, y, 22 * s, 0, Math.PI * 2);
+    ctx.arc(x + 20 * s, y - 8 * s, 18 * s, 0, Math.PI * 2);
+    ctx.arc(x - 20 * s, y - 4 * s, 16 * s, 0, Math.PI * 2);
+    ctx.arc(x + 40 * s, y, 14 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawGround() {
+    ctx.fillStyle = '#5aa844';
+    ctx.fillRect(0, GROUND, W, H - GROUND);
+    // fields
+    ctx.fillStyle = '#4c9338';
+    for (let i = 0; i < W + 60; i += 60) ctx.fillRect(i, GROUND + 30, 30, H);
+    // trees
+    ctx.fillStyle = '#2f6b26';
+    for (let i = 10; i < W; i += 46) {
+      ctx.beginPath();
+      ctx.arc(i, GROUND - 4, 12, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // target rings
+    const tx = target.x;
+    const rings = [[70, 'rgba(255,255,255,0.35)'], [35, 'rgba(255,80,80,0.55)'], [12, '#ffffff']];
+    for (const [r, c] of rings) {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.ellipse(tx, GROUND + 6, r, r * 0.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawBird(b) {
+    const y = yOf(b.alt);
+    ctx.strokeStyle = b.hit ? '#888' : '#1b1b1b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(b.x - 8, y - 2);
+    ctx.quadraticCurveTo(b.x - 4, y - 8, b.x, y);
+    ctx.quadraticCurveTo(b.x + 4, y - 8, b.x + 8, y - 2);
+    ctx.stroke();
+  }
+
+  function drawJumper() {
+    const x = p.x, y = yOf(p.alt);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ff3b3b';
+    if (p.canopy) {
+      // canopy
+      const cy = y - 44;
+      ctx.fillStyle = '#ffb020';
+      ctx.beginPath();
+      ctx.arc(x, cy, 28, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      for (let i = -2; i <= 2; i += 2) {
+        ctx.beginPath();
+        ctx.arc(x + i * 11, cy, 28, Math.PI * 1.25 + (i + 2) * 0.1, Math.PI * 1.75 - (2 - i) * 0.1);
+        ctx.lineTo(x + i * 11, cy);
+        ctx.fill();
+      }
+      ctx.strokeStyle = '#cfd8e3';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x - 28, cy); ctx.lineTo(x - 4, y - 8);
+      ctx.moveTo(x + 28, cy); ctx.lineTo(x + 4, y - 8);
+      ctx.moveTo(x, cy); ctx.lineTo(x, y - 8);
+      ctx.stroke();
+      ctx.strokeStyle = '#ff3b3b';
+      ctx.lineWidth = 3;
+      drawBody(x, y, false);
+    } else {
+      drawBody(x, y, true);
+    }
+  }
+
+  function drawBody(x, y, spread) {
+    ctx.strokeStyle = '#ff3b3b';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 8); ctx.lineTo(x, y + 6);
+    if (spread) {
+      ctx.moveTo(x, y - 6); ctx.lineTo(x - 14, y - 12);
+      ctx.moveTo(x, y - 6); ctx.lineTo(x + 14, y - 12);
+      ctx.moveTo(x, y + 6); ctx.lineTo(x - 10, y + 16);
+      ctx.moveTo(x, y + 6); ctx.lineTo(x + 10, y + 16);
+    } else {
+      ctx.moveTo(x, y - 6); ctx.lineTo(x - 8, y);
+      ctx.moveTo(x, y - 6); ctx.lineTo(x + 8, y);
+      ctx.moveTo(x, y + 6); ctx.lineTo(x - 6, y + 14);
+      ctx.moveTo(x, y + 6); ctx.lineTo(x + 6, y + 14);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#ffd6a5';
+    ctx.beginPath();
+    ctx.arc(x, y - 13, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawWind() {
+    const cx = W / 2, cy = 110;
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(cx - 70, cy - 14, 140, 28);
+    ctx.strokeStyle = '#ffffff';
+    ctx.fillStyle = '#ffffff';
+    ctx.lineWidth = 3;
+    const len = wind * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - len, cy);
+    ctx.lineTo(cx + len, cy);
+    ctx.stroke();
+    const dir = Math.sign(wind) || 1;
+    ctx.beginPath();
+    ctx.moveTo(cx + len, cy);
+    ctx.lineTo(cx + len - dir * 9, cy - 6);
+    ctx.lineTo(cx + len - dir * 9, cy + 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.font = 'bold 12px Tahoma, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('الرياح', cx, cy - 18);
+  }
+
+  function drawMsgs() {
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 16px Tahoma, sans-serif';
+    msgs.slice(-3).forEach((m, i) => {
+      ctx.globalAlpha = Math.min(1, m.life);
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      const w = ctx.measureText(m.text).width + 24;
+      ctx.fillRect(W / 2 - w / 2, 150 + i * 30, w, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(m.text, W / 2, 168 + i * 30);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    ctx.save();
+    if (shake > 0) ctx.translate(rnd(-4, 4), rnd(-4, 4));
+
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1e6fd9');
+    g.addColorStop(0.7, '#9fd8ff');
+    g.addColorStop(1, '#e8f6ff');
+    ctx.fillStyle = g;
+    ctx.fillRect(-10, -10, W + 20, H + 20);
+
+    if (state === 'fall') {
+      for (const c of clouds) {
+        c.x += c.v * 0.016;
+        if (c.x > W + 80) c.x = -80;
+      }
+    }
+    for (const c of clouds) drawCloud(c.x, c.y, c.s);
+
+    drawGround();
+    for (const b of birds) drawBird(b);
+    if (p) drawJumper();
+    drawWind();
+    drawMsgs();
+
+    // Blinking warning when low and not yet open
+    const warn = state === 'fall' && !p.canopy && p.alt < 300 && Math.floor(t * 4) % 2 === 0;
+    $('warn').style.display = warn ? 'block' : 'none';
+
+    ctx.restore();
+
+    $('h-alt').textContent = Math.round(p ? p.alt : START_ALT);
+    $('h-spd').textContent = p && state === 'fall' ? (p.canopy ? CANOPY_SPEED : FALL_SPEED) : 0;
+    $('h-score').textContent = session;
+  }
+
+  // ----- Input -----
+  function action() {
+    if (state === 'fall') openCanopy();
+    else if (state === 'ready') startJump();
+  }
+
+  $('go').addEventListener('click', () => { startJump(); });
+  $('reset').addEventListener('click', () => { session = 0; startJump(); });
+  $('bo').addEventListener('click', action);
+
+  const hold = (el, key) => {
+    const on = () => { keys[key] = true; };
+    const off = () => { keys[key] = false; };
+    el.addEventListener('pointerdown', on);
+    el.addEventListener('pointerup', off);
+    el.addEventListener('pointerleave', off);
+    el.addEventListener('pointercancel', off);
+  };
+  hold($('bl'), 'l');
+  hold($('br'), 'r');
+
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.l = true; e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.r = true; e.preventDefault(); }
+    else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); action(); }
+    else if (e.key === 'Enter' && $('ov').style.display !== 'none') { startJump(); }
+  });
+  addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.l = false;
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.r = false;
+  });
+
+  // ----- Loop -----
+  makeClouds();
+  newJump();
+  showOverlay('القفز بالمظلة', 'اقفز من ارتفاع 1000 متر، وافتح المظلة في الوقت المناسب، واهبط داخل دائرة الهدف. تجنّب الطيور لتفادي الخصم.', 'ابدأ القفز', false);
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    t += dt;
+    if (state === 'fall') update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
