@@ -35,3 +35,10 @@ mouse, so run them on a machine where that is safe.
 - Tested: safety rules, the agent loop, step limit, refusal path, mouse move, screenshots (Linux under Xvfb, 10/10 tests).
 - Not tested here: a live model call (no API key in this session) and a real Windows desktop.
 - Model names are set in `model.py` (`SKYDIVE_MODEL` overrides them). Check them against your account before use.
+
+## Desktop app (Windows .exe)
+- `gui.py`: window with goal box, provider choice, API key box, Start/Stop, live log, and approval dialogs.
+- **Get the .exe without installing Python:** open the GitHub repo → Actions → "Build Skydive for Windows" → latest run → download the `Skydive-windows` artifact. It contains `Skydive.exe`.
+- **Or build it yourself** on Windows: run `build_windows.bat`; the result is `dist\Skydive.exe`.
+- The API key is typed into the window, kept in memory only, and never saved to disk.
+- Windows may warn about an unsigned app (SmartScreen). Choose "More info" → "Run anyway" only if you built or trust the file.

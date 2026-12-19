@@ -1,0 +1,43 @@
+name: Build Skydive for Windows
+
+on:
+  push:
+    paths:
+      - "skydive-agent/**"
+      - ".github/workflows/skydive-windows.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: skydive-agent
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Run safety tests
+        env:
+          SKYDIVE_PROVIDER: mock
+        run: python -m unittest test_agent.SafetyTests -v
+
+      - name: Build Skydive.exe
+        run: >
+          python -m PyInstaller --noconsole --onefile --name Skydive
+          --hidden-import openai --hidden-import anthropic
+          --collect-all openai --collect-all anthropic
+          gui.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Skydive-windows
+          path: skydive-agent/dist/Skydive.exe
