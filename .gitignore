@@ -1,3 +1,5 @@
 data/db.json
 data/db.json.tmp
 node_modules/
+skydive-agent/.venv/
+skydive-agent/__pycache__/
