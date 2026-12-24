@@ -1,6 +1,6 @@
 // Opens the site in Chromium at six sizes; checks layout, links, buttons, booking form, gallery, accessibility and weight.
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-const req = createRequire(import.meta.url), { chromium } = req('playwright'); let axe; try { axe = fs.readFileSync(process.env.AXE || req.resolve('axe-core/axe.min.js'), 'utf8'); } catch { }
+const req = createRequire(import.meta.url), { chromium } = req('playwright'); let axe; try { axe = fs.readFileSync(process.env.AXE || req.resolve('axe-core/axe.min.js'), 'utf8'); } catch { console.log('SKIP the 4 accessibility checks: axe-core is not installed (run npm install)'); }
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'text/plain' }); r.end(e ? '' : d); }); }).listen(0); const url = `http://localhost:${srv.address().port}/`;
 const ok = (n, c, x = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n + (x ? '  (' + x + ')' : '')); if (!c) process.exitCode = 1; }; const shots = path.join(root, 'screenshots');

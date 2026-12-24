@@ -33,6 +33,7 @@ for id_, sec, say, cap, msa, gap in LINES:
     L[id_] = {'t0': round(t, 3), 't1': round(t + dur, 3), 'lead': round(w0, 3), 'sec': sec, 'msa': msa, 'cap': cap}
     t += dur + gap
     if id_ in POST: marks['post_' + id_] = [t, t + POST[id_]]; t += POST[id_]
+for p, c in zip(caps, caps[1:]): c['a'] = max(c['a'], p['b'])  # one caption at a time, also in the SRT
 total = round(t, 2); json.dump({'fps': FPS, 'total': total, 'lines': L, 'marks': {k: [round(a, 3), round(b, 3)] for k, (a, b) in marks.items()}, 'caps': caps}, open(H + '/timeline.json', 'w'), ensure_ascii=False)
 ts = lambda s: f'{int(s // 3600):02}:{int(s // 60 % 60):02}:{int(s % 60):02},{int(round(s % 1 * 1000)) % 1000:03}'
 os.makedirs(H + '/../07_SUBTITLES', exist_ok=True)
