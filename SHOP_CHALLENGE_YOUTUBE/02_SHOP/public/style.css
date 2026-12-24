@@ -30,3 +30,4 @@ input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}label:has(inp
 footer{padding-top:46px;padding-bottom:30px}footer h2{font-size:24px;margin-bottom:8px}footer dl{display:grid;grid-template-columns:auto 1fr;gap:5px 22px;font-size:16px}footer dt{font-weight:500}footer dd{color:var(--soft)}footer bdi{direction:ltr;display:inline-block}
 @media(min-width:760px){.front{padding:54px max(20px,calc(50vw - 380px)) 50px;grid-template-columns:1fr 60px}.sign p{font-size:20px}.svc{padding:16px 22px}.next .big{font-size:36px}.next{padding:20px 26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:360px){.next .big{white-space:normal}}
