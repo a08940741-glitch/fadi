@@ -1,6 +1,6 @@
 """«الشرارة» — a 24 s cinematic scene, modelled, lit and animated entirely from this script.
 Blender (Cycles) does the rendering; no downloaded models, textures or footage are used.
-usage: python scene.py <shot 1-5> <first> <last> <out_dir> [width] [samples] [step]"""
+usage: python scene.py <shot 1-5> <first> <last> <out_dir> [width] [samples] [step]     (env VERTICAL=1: 9:16 picture for the short)"""
 import bpy, sys, math, random, os
 from mathutils import Vector, noise
 import numpy as np
@@ -20,7 +20,7 @@ S.render.engine = 'CYCLES'; C = S.cycles
 C.device = 'CPU'; C.samples = SPP; C.use_adaptive_sampling = True; C.adaptive_threshold = 0.03; C.use_denoising = True; C.denoiser = 'OPENIMAGEDENOISE'
 C.max_bounces = 3; C.diffuse_bounces = 2; C.glossy_bounces = 2; C.transmission_bounces = 2; C.transparent_max_bounces = 8
 C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 4; C.sample_clamp_direct = 0; C.use_light_tree = True
-R = S.render; R.resolution_x = W; R.resolution_y = round(W / 2.388 / 2) * 2; R.fps = FPS; R.use_motion_blur = True; R.motion_blur_shutter = .5
+R = S.render; R.resolution_x = W; R.resolution_y = round(W / 2.388 / 2) * 2 if not os.environ.get('VERTICAL') else round(W * 16 / 9 / 2) * 2; R.fps = FPS; R.use_motion_blur = True; R.motion_blur_shutter = .5
 R.image_settings.file_format = 'PNG'; R.image_settings.color_depth = '16'; R.use_persistent_data = True; R.film_transparent = False
 S.view_settings.view_transform = 'AgX'
 for look in ('AgX - Medium High Contrast', 'Medium High Contrast'):
