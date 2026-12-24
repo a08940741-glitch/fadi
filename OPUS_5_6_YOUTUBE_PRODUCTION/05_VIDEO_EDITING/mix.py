@@ -14,12 +14,12 @@ def ff(path, af=None, start=None, dur=None, ch=2):
     c = ['ffmpeg', '-v', 'error'] + (['-ss', str(start)] if start is not None else []) + (['-t', str(dur)] if dur else []) + ['-i', path] + (['-af', af] if af else []) + ['-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-']; return np.frombuffer(subprocess.run(c, capture_output=True, check=True).stdout, np.float32).reshape(-1, ch).astype(np.float64)
 rms = lambda x: np.sqrt((x ** 2).mean() + 1e-12)
 # ---- voice: every line gated to its own timing, same loudness for all lines
-VCH = 'highpass=f=75,equalizer=f=230:t=q:w=1:g=-2,equalizer=f=3300:t=q:w=1.1:g=2.5,equalizer=f=7200:t=q:w=2:g=-1.5,acompressor=threshold=0.09:ratio=3:attack=6:release=120:makeup=1.6'
+VCH = 'highpass=f=75,equalizer=f=250:t=q:w=1:g=-1,equalizer=f=3300:t=q:w=1.1:g=1,acompressor=threshold=0.12:ratio=2:attack=8:release=140:makeup=1.3'     # the recording is already mastered: light touch only
 def vline(k):
     p = next(f'{V}/{k}.{e}' for e in ('wav', 'mp3', 'm4a') if os.path.exists(f'{V}/{k}.{e}')); l = L[k]; x = ff(p, VCH, ch=1)[:, 0]; a = max(0, l['lead'] - .06); x = x[int(a * SR):int((l['lead'] + l['t1'] - l['t0'] + .22) * SR)].copy(); n = int(.012 * SR); m = int(.10 * SR); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m); act = np.abs(x) > .02; return k, x * (db(-17.5) / rms(x[act] if act.any() else x)), l['t0'] - (l['lead'] - a)
 voice = np.zeros(N)
 with ThreadPoolExecutor(4) as ex:
-    for k, x, t in ex.map(vline, L): i = int(t * SR); x = x[:N - i]; voice[i:i + len(x)] += x
+    for k, x, t in ex.map(vline, [k for k in L if 'mute' not in L[k]]): i = int(t * SR); x = x[:N - i]; voice[i:i + len(x)] += x
 # ---- game sound, exactly under the shots that show it
 game = np.zeros((N, 2)); gain = np.zeros(N)
 for name, a, b, off, cap, base in Q['game']:
@@ -47,6 +47,6 @@ def master(x, name, target=-14.0):
 vs = np.stack([voice, voice], 1); full = master(bed + vs, 'master'); master(bed, 'music_and_effects_no_voice', -20.0)
 va = np.abs(voice) > .02; speak = D > .9; print('voice', round(20 * np.log10(rms(voice[va])), 1), 'dB; bed under voice', round(20 * np.log10(rms(bed[speak])), 1), 'dB; bed in gaps', round(20 * np.log10(rms(bed[D < .1])), 1), 'dB; missing sfx', miss)
 w = {}; 
-for s in ('hook', 'intro', 'opus', 'game', 'cinema', 'hotel', 'compare', 'verdict', 'outro'): k = [l for l in L.values() if l['sec'] == s]; a, b = int(k[0]['t0'] * SR), int(k[-1]['t1'] * SR); m = np.zeros(N, bool); m[a:b] = speak[a:b]; w[s] = round(20 * np.log10(rms(voice[m]) / rms(bed[m])), 1)
+for s in ('hook', 'intro', 'opus', 'game', 'cinema', 'hotel', 'compare', 'verdict', 'outro'): k = [l for l in L.values() if l['sec'] == s and 'mute' not in l]; a, b = int(k[0]['t0'] * SR), int(k[-1]['t1'] * SR); m = np.zeros(N, bool); m[a:b] = speak[a:b]; w[s] = round(20 * np.log10(rms(voice[m]) / rms(bed[m])), 1)
 print('voice above bed per section (dB):', w)
 e = [float(rms(ci[int(j / 118 * len(ci)):int((j + 1) / 118 * len(ci))])) for j in range(118)]; m = max(e); s = open(H + '/media.js').read(); import re; s = re.sub(r'export const AMP = .*?;\n', 'export const AMP = ' + json.dumps([round(v / m, 3) for v in e]) + ';\n', s, flags=re.S); open(H + '/media.js', 'w').write(s)

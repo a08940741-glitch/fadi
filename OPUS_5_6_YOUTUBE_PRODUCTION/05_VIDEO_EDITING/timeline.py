@@ -16,9 +16,11 @@ def phrases(say, cap, words):
         t0, t1 = words[0][0], words[-1][0] + words[-1][1]; tot = sum(len(p) for p in b); c = 0
         for y in b: out.append([t0 + (t1 - t0) * c / tot, t0 + (t1 - t0) * (c + len(y)) / tot, y]); c += len(y)
     return out
+# Lines missing from the recording: BEAT gives a silent on-screen beat (music only) so that the next line still makes sense; the others are simply cut.
+BEAT = {'o4': 1.9, 'o5': 1.8, 'c4': 2.3, 's8': 2.6}
 t = 0; L = {}; marks = {}; caps = []; exact = 0
 for id_, sec, say, cap, msa, gap in LINES:
-    if id_ not in W: continue          # line left out of the recording (v6 with a human voice)
+    if id_ not in W: d = BEAT.get(id_, 0); L[id_] = {'t0': round(t, 3), 't1': round(t + d, 3), 'lead': 0, 'sec': sec, 'msa': '', 'cap': '', 'mute': 1}; t += d; continue
     if id_ in PRE: marks['pre_' + id_] = [t, t + PRE[id_]]; t += PRE[id_]
     w = W[id_]; w0 = w[0][0]; dur = w[-1][0] + w[-1][1] - w0
     ph = phrases(say, cap, w); ph = [[t + a - w0, t + b - w0, x] for a, b, x in ph]
@@ -37,10 +39,10 @@ os.makedirs(H + '/../07_SUBTITLES', exist_ok=True)
 with open(H + '/../07_SUBTITLES/ANOUAR_MANSOURI_OPUS_5_6.darija.srt', 'w') as f:
     for i, c in enumerate(caps, 1): f.write(f"{i}\n{ts(c['a'])} --> {ts(c['b'])}\n{' '.join(p[2] for p in c['ph'])}\n\n")
 with open(H + '/../07_SUBTITLES/ANOUAR_MANSOURI_OPUS_5_6.ar.srt', 'w') as f:
-    for i, l in enumerate(L.values(), 1): f.write(f"{i}\n{ts(l['t0'])} --> {ts(l['t1'] + .15)}\n{l['msa']}\n\n")
+    for i, l in enumerate([l for l in L.values() if 'mute' not in l], 1): f.write(f"{i}\n{ts(l['t0'])} --> {ts(l['t1'] + .15)}\n{l['msa']}\n\n")
 with open(H + '/../06_VOICEOVER/timing_sheet.csv', 'w', encoding='utf-8-sig') as f:
     c = csv.writer(f); c.writerow(['السطر', 'المقطع', 'البداية (ث)', 'النهاية (ث)', 'المدة (ث)', 'النص'])
-    for k, l in L.items(): c.writerow([k, l['sec'], l['t0'], l['t1'], round(l['t1'] - l['t0'], 2), l['cap']])
+    for k, l in L.items(): 'mute' in l or c.writerow([k, l['sec'], l['t0'], l['t1'], round(l['t1'] - l['t0'], 2), l['cap']])
 s = {}
 for l in L.values(): s.setdefault(l['sec'], [l['t0'], 0])[1] = l['t1']
 print('total', total, '=', f'{int(total // 60)}:{total % 60:04.1f}', {k: f'{v[0]:.0f}-{v[1]:.0f}' for k, v in s.items()}, len(caps), 'captions, longest', max(len(' '.join(p[2] for p in c['ph'])) for c in caps))

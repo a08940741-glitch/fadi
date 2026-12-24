@@ -1,0 +1,7 @@
+{
+  "name": "al-imtiyaz-hotel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node tests/site.test.mjs" },
+  "devDependencies": { "axe-core": "4.14.1", "playwright": "1.63.0" }
+}

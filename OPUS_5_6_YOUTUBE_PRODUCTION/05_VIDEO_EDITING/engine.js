@@ -1,6 +1,6 @@
 // Deterministic video engine: seek(t) puts the whole page in its exact state for time t (seconds). No timers, no randomness.
 export const TL = await (await fetch('timeline.json')).json(), FPS = 30;
-export const L = (id) => TL.lines[id], M = (id) => TL.marks[id];
+export const L = (id) => TL.lines[id], M = (id) => TL.marks[id], has = (id) => !TL.lines[id].mute;
 export const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
 export const eo = (x) => 1 - (1 - x) ** 3, ex = (x) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x)), io = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2), li = (x) => x, bk = (x) => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2;
 export const pr = (t, a, d = .5, e = eo) => e(cl((t - a) / d));

@@ -31,7 +31,7 @@ npm test
 npm run test:browser
 ```
 - `npm test`: 12 اختباراً للمحاكاة. أهمها: لاعب أوتوماتيكي بسيط يجب أن يقطع 2 كلم على 30 طريقاً عشوائياً.
-- `npm run test:browser`: يفتح اللعبة في متصفح حقيقي ويلعبها (يحتاج `playwright`).
+- `npm run test:browser`: يفتح اللعبة في متصفح حقيقي ويلعبها (نفّذ `npx playwright install chromium` مرة واحدة قبله).
 
 لإعادة بناء الملف الواحد بعد تعديل `src/`:
 ```bash

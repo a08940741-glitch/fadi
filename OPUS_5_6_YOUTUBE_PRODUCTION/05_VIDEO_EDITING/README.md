@@ -12,16 +12,18 @@
 | `mix.py` | مزج الصوت كاملاً وضبط العلو على ‎−14 LUFS |
 | `render.mjs` | حساب مقطع من الإطارات |
 | `collect.py` ← `data.json` | الأرقام والكود الحقيقي الظاهر في الفيديو، مأخوذة من المشاريع |
-| `thumb.html`، `thumb.mjs` | الصورة المصغرة |
+| `thumb_export.html`، `thumb_scene.py`، `thumb.html`، `thumb.mjs` | الصورة المصغرة: تصدير الروبوت وسيارة اللعبة، حسابهما في Blender، ثم الخلفية والنص |
 
 ## تركيب صوت جديد
 ```bash
-SKIP=v6 python 06_VOICEOVER/import_voice.py guide_words.json voice/ my_voice.mp3
+ANCHORS=06_VOICEOVER/anchors.json SKIP=o4,o5,o7,o8,g3,c4,s8 python 06_VOICEOVER/import_voice.py 06_VOICEOVER/guide_words.json voice/ 06_VOICEOVER/VOICE_ORIGINAL.mp3
 ```
 ```bash
 python 05_VIDEO_EDITING/timeline.py voice/words.json
 ```
-ثم `mix.py` و`render.mjs`. الصورة والترجمة والموسيقى تتبع الصوت الجديد وحدها.
+`SKIP` هي الجمل التي لا توجد في التسجيل. الجمل المحذوفة إما تتحول إلى لقطة صامتة (`BEAT` في `timeline.py`) أو تُحذف. `ANCHORS` بداية تقريبية لكل جملة، حسبها `anchor.py` من التعرف الآلي على الكلام، لأن السكتات في هذا التسجيل قصيرة.
+
+بعدها `mix.py` و`render.mjs`. الصورة والترجمة والموسيقى تتبع الصوت الجديد وحدها.
 
 لا تحتاج تنفيذ هذا بنفسك: ضع ملف الصوت في المحادثة، والباقي يُنفذ.
 
@@ -29,6 +31,7 @@ python 05_VIDEO_EDITING/timeline.py voice/words.json
 | العنصر | المصدر |
 |---|---|
 | الموسيقى والمؤثرات | أصلية، مولدة بالكود، بلا عينات |
+| التعليق الصوتي | تسجيل صاحب القناة بـ ElevenLabs (صوت اصطناعي). حقوق الاستعمال التجاري تتبع نوع اشتراكه |
 | الروبوت، الأبواب، الزليج | رسم أصلي بالكود |
 | الخطوط: Lalezar، IBM Plex Sans Arabic، JetBrains Mono | رخصة OFL، مرفقة في `fonts/` |
 | صور الفندق | Unsplash، استعمال تجاري مجاني |
