@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="ltr"><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><script type="importmap">{"imports":{"three":"/npm/three/build/three.module.js","three/addons/":"/npm/three/examples/jsm/"}}</script>
+<style>*{box-sizing:border-box;margin:0}html{overflow:hidden;width:1280px;height:720px}body{width:1280px;height:720px;overflow:hidden;position:relative;background:radial-gradient(900px 620px at 24% 46%,#4152ff 0%,#2230c9 38%,#0d1160 82%);font-family:Lalezar}
+.rays{position:absolute;left:-560px;top:-560px;width:1720px;height:1720px;background:repeating-conic-gradient(from 4deg at 50% 50%,#fff1 0 7deg,#0000 7deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 20%,#0000 76%)}
+.d{position:absolute;top:26px;width:268px;height:432px;border-radius:134px 134px 14px 14px;overflow:hidden;box-shadow:0 0 0 12px var(--c),0 0 0 17px #0a0e42,0 26px 40px 10px #0006}.d i{position:absolute;inset:0;background-size:var(--s);background-position:var(--p);background-repeat:no-repeat}.d::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -60px 60px -30px #0008,inset 0 14px 34px #0007}
+.t{position:absolute;white-space:nowrap;line-height:1;direction:rtl;paint-order:stroke fill;-webkit-text-stroke:22px #0a0e42;text-shadow:0 12px 0 #0a0e42}
+#b{position:absolute;inset:0}</style><body><div class="rays"></div>
+<div class="d" style="--c:#ff5a45;right:44px;--s:1180px;--p:-452px -118px"><i style="background-image:url(/p/08_THUMBNAIL/assets/game.png)"></i></div>
+<div class="d" style="--c:#ffb42e;right:352px;--s:1290px;--p:-507px -62px"><i style="background-image:url(/p/08_THUMBNAIL/assets/scene.png)"></i></div>
+<div class="d" style="--c:#35d9b2;right:660px;--s:850px;--p:-470px 0px"><i style="background-image:url(/p/08_THUMBNAIL/assets/hotel.jpg)"></i></div>
+<div id="b"></div><div hidden><div id="stage"></div><div id="cap"></div></div>
+<div class="t" style="right:36px;top:536px;font-size:146px;z-index:30;color:#fff5df">3 تحديات...</div><div class="t" style="right:640px;top:528px;font-size:154px;z-index:30;color:#ffcb2e">واش يقدر؟</div>
+<script type="module">import { bot2d } from './world3d.js'; await document.fonts.ready; const b = document.getElementById('b'); for (let i = 0; i < 2; i++) bot2d().draw(b, -66, 6, 1.06, 2, { expr: 'wow', look: [.75, .25], arms: [.5, 2.3], elbow: [.3, .9], tilt: -.08 }, .5); window.READY = true;</script></body></html>

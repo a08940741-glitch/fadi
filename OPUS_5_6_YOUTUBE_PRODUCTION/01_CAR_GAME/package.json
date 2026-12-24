@@ -1,0 +1,1 @@
+{ "name": "atlas-rush", "version": "1.0.0", "private": true, "type": "module", "scripts": { "build": "node build.mjs", "test": "node --test tests/sim.test.mjs", "test:browser": "node tests/browser.test.mjs" }, "devDependencies": { "esbuild": "*", "three": "*" } }

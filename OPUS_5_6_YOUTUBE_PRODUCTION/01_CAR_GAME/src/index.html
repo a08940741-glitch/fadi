@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طريق الأطلس — لعبة سيارات</title>
+<meta name="description" content="لعبة سيارات ثلاثية الأبعاد على طريق الأطلس، تعمل مباشرة في المتصفح.">
+<style>/*FONTS*/
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#1a1012;overflow:hidden;font-family:Alexandria,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none;font-size:clamp(9px,1.48vmin,17px)}
+.hud{position:absolute;inset:0;opacity:0;transition:opacity .4s}.run .hud,.pause .hud{opacity:1}
+.top{position:absolute;top:2.2em;inset-inline:2.6em;display:flex;justify-content:space-between;align-items:flex-start;direction:ltr}
+.score b{display:block;font-weight:800;font-size:3.9em;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 .05em .5em #0008}
+.score span,.lbl{font-size:1.05em;font-weight:500;opacity:.86;text-shadow:0 1px 6px #0009}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:.75em;direction:rtl}
+.hearts{display:flex;gap:.45em;direction:ltr}.hearts i{width:3.3em;height:.75em;border-radius:.2em;background:#ffffff35;transform:skewX(-18deg);overflow:hidden}.hearts i::before{content:"";display:block;height:100%;width:var(--f,100%);background:#fff;transition:width .25s}
+.low .hearts i::before{background:#ff4a2e}
+.dist{font-weight:700;font-size:1.7em;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #0009}
+.combo{position:absolute;left:2.6em;top:7.6em;direction:ltr;font-weight:800;font-size:1em;transform-origin:left top;opacity:0;transition:opacity .2s}.combo.on{opacity:1}.combo b{font-size:2.6em;color:#ffd24a;text-shadow:0 .05em .4em #0007}.combo u{display:block;height:.32em;width:8.5em;background:#fff3;text-decoration:none;border-radius:9px;overflow:hidden}.combo u::before{content:"";display:block;height:100%;width:var(--c,0%);background:#ffd24a}
+.gauge{position:absolute;right:2.4em;bottom:1.8em;width:18em;height:18em;direction:ltr}.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.gauge .v b{font-size:5em;font-weight:800;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 .04em .4em #0009}.gauge .v span{font-size:1.15em;opacity:.85}
+.nitro{position:absolute;left:2.6em;bottom:2.8em;width:20em;direction:ltr}.nitro div{height:1em;border-radius:.25em;transform:skewX(-18deg);background:#ffffff2e;overflow:hidden}.nitro div::before{content:"";display:block;height:100%;width:var(--n,0%);background:linear-gradient(90deg,#1f7bff,#7fe0ff)}.nitro p{display:flex;justify-content:space-between;margin-bottom:.5em;font-size:1.1em;font-weight:600;text-shadow:0 1px 6px #000a}
+.pop{position:absolute;left:50%;top:27%;transform:translate(-50%,0);font-weight:800;font-size:2.6em;text-shadow:0 .06em .5em #000a;white-space:nowrap;animation:pop 1.05s both;animation-play-state:var(--ps,running)}.pop small{font-weight:600;font-size:.55em;display:block;text-align:center;opacity:.92}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,1em) scale(.7)}14%{opacity:1;transform:translate(-50%,0) scale(1.08)}24%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-1.1em)}}
+.flash{position:absolute;inset:0;background:radial-gradient(circle,#0000 45%,#ff2a10b0);opacity:0}
+.screen{position:absolute;inset:0;display:none;pointer-events:auto}
+.menu #menu,.over #over,.pause #pause{display:flex}
+#menu{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:5.2em 6em;background:linear-gradient(270deg,#140b10d9 0%,#140b1080 34%,#0000 62%)}
+#menu h1{font-size:8.6em;font-weight:900;line-height:1.02;letter-spacing:-.02em}#menu h2{font-weight:500;font-size:1.75em;margin:.9em 0 1.9em;max-width:23em;line-height:1.75;opacity:.94}
+button{font:inherit;font-weight:700;font-size:1.75em;color:#1a0d08;background:#ffd24a;border:0;border-radius:.45em;padding:.72em 1.6em;cursor:pointer;pointer-events:auto;transition:transform .15s,background .15s}button:hover{background:#ffe07d;transform:translateY(-2px)}button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.keys{display:flex;flex-wrap:wrap;gap:1.9em;margin-top:2.4em;font-size:1.12em;font-weight:500}.keys span{display:flex;align-items:center;gap:.6em}kbd{font:inherit;font-weight:700;border:1.5px solid #fff9;border-radius:.35em;padding:.22em .6em;min-width:2.1em;text-align:center;direction:ltr}
+#over,#pause{align-items:center;justify-content:center;background:#12080be0;backdrop-filter:blur(6px)}.card{text-align:center;min-width:34em}
+.card h1{font-size:5.4em;font-weight:900;line-height:1.15}.card .big{font-size:7.4em;font-weight:900;line-height:1.05;color:#ffd24a;font-variant-numeric:tabular-nums;margin-top:.1em}.nb{font-weight:700;font-size:1.5em;color:#7fe0ff;min-height:1.6em}
+.stats{display:flex;justify-content:center;gap:3.4em;margin:2em 0 2.6em}.stats div b{display:block;font-size:2.5em;font-weight:800;font-variant-numeric:tabular-nums}.stats div span{opacity:.8;font-size:1.15em}
+.touch{display:none}@media(hover:none) and (pointer:coarse){.touch{display:block}.nitro,.keys{display:none!important}.gauge{transform:scale(.72);transform-origin:right top;bottom:auto;top:7em}}
+.touch button{position:absolute;bottom:1.6em;width:5.4em;height:5.4em;padding:0;border-radius:50%;background:#ffffff2b;color:#fff;border:2px solid #fff7}
+@media(max-width:700px){#menu{padding:3em 2em}#menu h1{font-size:5.6em}.card{min-width:0}.card h1{font-size:3.6em}.stats{gap:1.8em}}
+@media(prefers-reduced-motion:reduce){.pop{animation-duration:1.05s}}
+</style></head>
+<body><div id="ui" class="menu">
+<div class="flash" id="flash"></div>
+<div class="hud"><div class="top"><div class="score"><b id="score">0</b><span dir="rtl">نقطة</span></div>
+<div class="right"><div class="hearts" id="hearts"><i></i><i></i><i></i></div><div class="dist"><span id="dist">0.00</span> كلم</div></div></div>
+<div class="combo" id="combo"><b id="comboN">×2</b><u></u></div>
+<div class="nitro" id="nitro"><p><span dir="rtl">نيترو</span><kbd>Space</kbd></p><div></div></div>
+<div class="gauge"><svg viewBox="0 0 200 200"><path d="M41 159A83 83 0 1 1 159 159" fill="none" stroke="#fff3" stroke-width="9" stroke-linecap="round"/><path id="arc" d="M41 159A83 83 0 1 1 159 159" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/></svg><div class="v"><b id="speed">0</b><span dir="rtl">كلم/س</span></div></div>
+<div class="touch"><button data-k="left" style="left:1.6em">◀</button><button data-k="right" style="left:8em">▶</button><button data-k="up" style="right:1.6em">▲</button><button data-k="down" style="right:8em">▼</button><button data-k="nitro" style="right:4.8em;bottom:7.6em">N₂O</button></div></div>
+<div id="pops"></div>
+<section class="screen" id="menu"><h1>طريق<br>الأطلس</h1><h2>سق بين الطاكسيات والكاميونات، قرّب بلا ما تضرب، وشوف فين غادي يوصلك الطريق.</h2><button id="play">ابدأ السباق</button><div class="keys"><span><kbd>←</kbd><kbd>→</kbd> التوجيه</span><span><kbd>↑</kbd> السرعة</span><span><kbd>↓</kbd> الفران</span><span><kbd>Space</kbd> نيترو</span><span><kbd>P</kbd> توقف</span><span><kbd>M</kbd> الصوت</span></div></section>
+<section class="screen" id="pause"><div class="card"><h1>توقف مؤقت</h1><p style="font-size:1.4em;margin:1em 0 2em">اضغط P باش تكمل</p><button id="resume">كمل</button></div></section>
+<section class="screen" id="over"><div class="card"><h1>سالا السباق</h1><div class="big" id="oScore">0</div><div class="nb" id="oBest"></div><div class="stats"><div><b id="oDist">0</b><span>كلم</span></div><div><b id="oTop">0</b><span>أعلى سرعة</span></div><div><b id="oNear">0</b><span>مرور قريب</span></div><div><b id="oCoin">0</b><span>درهم</span></div></div><button id="again">عاود السباق</button></div></section>
+</div><script type="module">/*JS*/</script></body></html>

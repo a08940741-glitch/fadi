@@ -1,0 +1,20 @@
+:root{--maj:#2333c8;--bg:#141c74;--bg2:#1a2590;--deep:#0a0e42;--code:#080b30;--yel:#ffcb2e;--cream:#fff5df;--ink:#10143f;--mut:#aab4f2;--game:#ff5a45;--cine:#ffb42e;--hotel:#35d9b2;--ok:#1fae7a;--okl:#4fe3ad;--bad:#e8283f}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:Plex,sans-serif;color:var(--cream);direction:rtl;-webkit-font-smoothing:antialiased}
+#stage,.sc,.fill,#gl{position:absolute;inset:0}.sc{overflow:hidden}.abs{position:absolute}
+.d{font-family:Lalezar,Plex;font-weight:400;line-height:1.12}.mono{font-family:JB,monospace;direction:ltr;text-align:left}
+.vid{position:absolute;overflow:hidden;background:#000}.vid img{position:absolute;width:100%;height:100%;object-fit:cover;display:block}
+.card{position:absolute;background:var(--cream);color:var(--ink);border-radius:22px}
+.code{position:absolute;background:var(--code);border-radius:18px;color:#dfe4ff;font:500 25px/1.62 JB,monospace;direction:ltr;text-align:left;white-space:pre;overflow:hidden}
+.tag{position:absolute;font-weight:600;font-size:23px;background:#0a0e42d9;color:var(--cream);padding:9px 20px 10px;border-radius:9px;white-space:nowrap}
+.tag b{color:var(--yel);font-weight:700}
+.stamp{position:absolute;font-family:Lalezar;border:9px solid;border-radius:20px;padding:2px 38px 0;line-height:1.3;white-space:nowrap;background:#fff5df}
+#cap{position:absolute;left:0;right:0;bottom:50px;display:flex;justify-content:center;z-index:50}
+#cap div{background:#0a0e42e6;border-radius:16px;padding:10px 34px 14px;font-size:45px;font-weight:700;line-height:1.35;white-space:nowrap}
+#cap span{color:#8f9ae6}#cap span.on{color:#fff}
+#hud{position:absolute;top:40px;right:48px;display:flex;gap:14px;z-index:40}#hud svg{width:44px;height:58px;overflow:visible}
+#bug{position:absolute;top:44px;left:52px;z-index:40;font:700 21px Plex;letter-spacing:2px;color:#fffc;direction:ltr;text-shadow:0 1px 6px #0008}
+#flash{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0}
+.br{position:absolute;border-radius:16px;overflow:hidden;background:#fff}.br .top{height:44px;background:#e9e2d0;display:flex;align-items:center;gap:10px;padding:0 18px;direction:ltr}.br .top i{width:14px;height:14px;border-radius:50%;background:#c3b99f}.br .top b{margin-left:16px;background:#fff;border-radius:7px;font:500 17px JB;color:#5a5f86;padding:4px 18px}
+.br .vid{top:44px;left:0;right:0;bottom:0}
+.hl{background:linear-gradient(#ffcb2e,#ffcb2e) no-repeat 100% 92%/0 38%}
