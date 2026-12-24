@@ -1,0 +1,49 @@
+✔ the same chair cannot be sold twice, a neighbouring time can (16.557531ms)
+✔ closed on Monday, break respected, nothing after closing time (0.910701ms)
+✔ no booking in the past, on the shop clock and not the server clock (0.936917ms)
+✔ a cancelled time is free again; a wrong code cancels nothing (1.583106ms)
+✔ two active bookings per phone, however the number is written (1.979287ms)
+✔ bad input is refused (1.693241ms)
+✔ 3000 random customers: every answer equals the independent diary (755.961347ms)
+✔ every time the site offers can be booked, every other time is refused (302.204282ms)
+    answers: {"201":1,"409":499} 576 ms
+✔ 500 customers press "book" at the same instant for one chair, one time: one wins (720.458742ms)
+    answers: {"201":2,"409":298}
+✔ two chairs, "whoever is free": two win (338.288477ms)
+    answers: {"201":54,"409":1946}  bookings: 57  clashes: 0
+✔ a full Saturday: 2000 random requests, no two customers on one chair (1460.304628ms)
+✔ the server is switched off and on: the diary is still there (135.268917ms)
+✔ a customer books in 4 taps and gets a ticket (641.412536ms)
+✔ two phones, same time: the second is told and sees fresh times (3702.698512ms)
+✔ cancelling gives the time back (1133.321138ms)
+✔ mistakes are explained; no network means no fake booking (355.613976ms)
+✔ a name with HTML in it stays text (321.730132ms)
+✔ Monday cannot be chosen; the fictional-shop notice is there (156.995462ms)
+✔ the diary with customer names is closed without the owner key (30.729001ms)
+✔ works with the keyboard only (243.23011ms)
+✖ no sideways scrolling from 320 to 1440 px, tap targets 44 px or more (205.04916ms)
+✔ accessibility rules (axe): booking form and ticket (1797.796856ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8877.93506
+
+✖ failing tests:
+
+test at tests/site.test.mjs:17:1
+✖ no sideways scrolling from 320 to 1440 px, tap targets 44 px or more (205.04916ms)
+  AssertionError [ERR_ASSERTION]: 320px
+      at TestContext.<anonymous> (file:///home/user/fadi/SHOP_CHALLENGE_YOUTUBE/02_SHOP/tests/site.test.mjs:17:237)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,27 @@
+
+> test
+> node --test --test-reporter=spec tests/*.test.mjs
+
+✔ the same chair cannot be sold twice, a neighbouring time can (17.432675ms)
+✔ closed on Monday, break respected, nothing after closing time (1.048836ms)
+✔ no booking in the past, on the shop clock and not the server clock (0.934562ms)
+✔ a cancelled time is free again; a wrong code cancels nothing (1.596735ms)
+✔ two active bookings per phone, however the number is written (1.754165ms)
+✔ bad input is refused (1.940263ms)
+✔ 3000 random customers: every answer equals the independent diary (608.829337ms)
+✔ every time the site offers can be booked, every other time is refused (210.668165ms)
+    answers: {"201":1,"409":499} 585 ms
+✔ 500 customers press "book" at the same instant for one chair, one time: one wins (755.990296ms)
+    answers: {"201":2,"409":298}
+✔ two chairs, "whoever is free": two win (249.702377ms)
+    answers: {"201":53,"409":1947}  bookings: 56  clashes: 0
+✔ a full Saturday: 2000 random requests, no two customers on one chair (1451.248865ms)
+✔ the server is switched off and on: the diary is still there (141.553546ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2699.029051

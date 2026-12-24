@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حلاق الدرب: شد الدور من التيليفون</title>
+<meta name="description" content="شوف الأثمنة وشد الدور ديالك عند حلاق الدرب. محل خيالي تصاوب لفيديو على يوتيوب."><meta name="robots" content="noindex"><meta name="theme-color" content="#0a3d33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5a4b'/%3E%3Cpath d='M11 4h10v24H11z' fill='%23fff'/%3E%3Cpath d='M11 10l10-6v5l-10 6zM11 26l10-6v5l-6 3h-4z' fill='%23c8202f'/%3E%3Cpath d='M11 18l10-6v5l-10 6z' fill='%231d4e9e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/marhey-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#services">دوز للخدمات</a>
+<aside class="note" aria-label="تنبيه">محل خيالي، تصاوب لفيديو على يوتيوب. ما كاين حتى دور حقيقي.</aside>
+<header class="front"><div class="sign"><h1>حلاق الدرب</h1><p>قصة، لحية، وفايد. بلا ما تتسنى.</p></div><div class="pole" aria-hidden="true"><i></i></div>
+<div class="next"><p id="next-label">أقرب دور خاوي</p><p id="next" class="big">&nbsp;</p><a class="btn" href="#services" id="next-go">شد الدور</a></div></header>
+<main id="flow"><form id="form" novalidate>
+<fieldset id="services"><legend>شنو بغيتي؟</legend><div id="svc"></div></fieldset>
+<fieldset id="when"><legend>فوقاش؟</legend><div id="days" class="days"></div><div id="times" aria-live="polite"></div></fieldset>
+<fieldset id="who"><legend>شكون؟</legend><label>السمية<input name="name" autocomplete="name" maxlength="40" required></label><label>التيليفون<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" dir="ltr" required></label><p id="error" role="alert"></p></fieldset>
+<div class="bar"><p id="sum">اختار الخدمة</p><button class="btn" id="go" disabled>شد الدور</button></div></form></main>
+<main id="done" hidden><div class="ticket" id="ticket" tabindex="-1"></div></main>
+<footer><h2>أوقات الخدمة</h2><dl id="hours"></dl></footer><noscript><p class="note">الحجز خاصو JavaScript يكون خدام.</p></noscript>
+<script type="module" src="app.js"></script></body></html>

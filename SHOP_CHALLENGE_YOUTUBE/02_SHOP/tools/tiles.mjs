@@ -1,0 +1,4 @@
+// Glazed green wall tiles (hand-cut, so no two are the same colour). node tools/tiles.mjs > public/tiles.svg
+let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, W = 60, H = 30, C = 10, R = 16; let o = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * C}" height="${H * R}" viewBox="0 0 ${W * C} ${H * R}"><rect width="100%" height="100%" fill="#0a3d33"/>`;
+for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const l = 23 + r() * 9, h = 162 + r() * 9, dx = (y % 2) * W / 2, j = () => (r() - .5) * 1.6; for (const k of y % 2 && x === C - 1 ? [0, -C] : [0]) { const a = (x + k) * W + dx; o += `<path d="M${(a + 1.6 + j()).toFixed(1)} ${(y * H + 1.6 + j()).toFixed(1)}h${W - 3.4}v${H - 3.4}h-${W - 3.4}z" fill="hsl(${h.toFixed(0)} 62% ${l.toFixed(1)}%)"/><path d="M${(a + 5).toFixed(1)} ${y * H + 5}h${(14 + r() * 26).toFixed(0)}v2.4h-14z" fill="#fff" opacity="${(.10 + r() * .16).toFixed(2)}"/>`; } }
+console.log(o + '</svg>');

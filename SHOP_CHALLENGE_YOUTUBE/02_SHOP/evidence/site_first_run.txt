@@ -1,0 +1,60 @@
+✔ a customer books in 4 taps and gets a ticket (572.689452ms)
+✔ two phones, same time: the second is told and sees fresh times (3576.220919ms)
+✔ cancelling gives the time back (1150.08603ms)
+✔ mistakes are explained; no network means no fake booking (355.605923ms)
+✔ a name with HTML in it stays text (323.034524ms)
+✔ Monday cannot be chosen; the fictional-shop notice is there (136.476147ms)
+✖ the diary with customer names is closed without the owner key (19.675364ms)
+✔ works with the keyboard only (226.744075ms)
+✔ no sideways scrolling from 320 to 1440 px, tap targets 44 px or more (855.340326ms)
+✖ accessibility rules (axe): booking form and ticket (624.521022ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8051.923081
+
+✖ failing tests:
+
+test at tests/site.test.mjs:15:1
+✖ the diary with customer names is closed without the owner key (19.675364ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 403
+  
+      at TestContext.<anonymous> (file:///home/user/fadi/SHOP_CHALLENGE_YOUTUBE/02_SHOP/tests/site.test.mjs:15:277)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/site.test.mjs:18:1
+✖ accessibility rules (axe): booking form and ticket (624.521022ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'heading-order h3:nth-child(1)',
+  +   'region .note'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///home/user/fadi/SHOP_CHALLENGE_YOUTUBE/02_SHOP/tests/site.test.mjs:18:454)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'heading-order h3:nth-child(1)', 'region .note' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

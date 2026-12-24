@@ -1,0 +1,50 @@
+
+> test
+> node --test --test-reporter=spec tests/*.test.mjs
+
+✔ the same chair cannot be sold twice, a neighbouring time can (47.627762ms)
+✔ closed on Monday, break respected, nothing after closing time (1.714262ms)
+✖ no booking in the past, on the shop clock and not the server clock (1.918435ms)
+✔ a cancelled time is free again; a wrong code cancels nothing (2.964211ms)
+✔ two active bookings per phone, however the number is written (2.535941ms)
+✔ bad input is refused (2.192092ms)
+✔ 3000 random customers: every answer equals the independent diary (694.758618ms)
+✔ every time the site offers can be booked, every other time is refused (313.91082ms)
+    answers: {"201":1,"409":499} 656 ms
+✔ 500 customers press "book" at the same instant for one chair, one time: one wins (818.37713ms)
+    answers: {"201":2,"409":298}
+✔ two chairs, "whoever is free": two win (292.832627ms)
+    answers: {"201":53,"409":1947}  bookings: 56  clashes: 0
+✔ a full Saturday: 2000 random requests, no two customers on one chair (1575.897869ms)
+✔ the server is switched off and on: the diary is still there (170.805541ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2965.846643
+
+✖ failing tests:
+
+test at tests/rules.test.mjs:7:1
+✖ no booking in the past, on the shop clock and not the server clock (1.918435ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  690 !== 750
+  
+      at TestContext.<anonymous> (file:///home/user/fadi/SHOP_CHALLENGE_YOUTUBE/02_SHOP/tests/rules.test.mjs:7:151)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 690,
+    expected: 750,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
