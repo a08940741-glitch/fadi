@@ -27,7 +27,7 @@ for id_, sec, say, cap, gap in LINES:
         if g and len(g[-1][2]) + len(x) < 46: g[-1][1] = b; g[-1][2] += ' ' + x; g[-1][3].append([a, b, x])
         else: g.append([a, b, x, [[a, b, x]]])
     for k, c in enumerate(g): caps.append({'a': round(c[0] - .06, 3), 'b': round((g[k + 1][0] - .06) if k + 1 < len(g) else c[1] + min(.3, gap), 3), 'ph': [[round(a, 3), round(b, 3), x] for a, b, x in c[3]], 'ad': int(sec == 'advert')})
-    L[id_] = {'t0': round(t, 3), 't1': round(t + dur, 3), 'lead': round(w0, 3), 'sec': sec, 'cap': cap, 'w': [round(t + a - w0, 3) for a, _ in w]}; t += dur + gap
+    L[id_] = {'t0': round(t, 3), 't1': round(t + dur, 3), 'lead': round(w0, 3), 'sec': sec, 'cap': cap, 'w': [round(t + a - w0, 3) for a, *_ in w]}; t += dur + gap
     if id_ == 'x3': t = max(t, ad0 + AD)
     if id_ in POST: marks['post_' + id_] = [t, t + POST[id_]]; t += POST[id_]
 for p, c in zip(caps, caps[1:]): c['a'] = max(c['a'], p['b'])
