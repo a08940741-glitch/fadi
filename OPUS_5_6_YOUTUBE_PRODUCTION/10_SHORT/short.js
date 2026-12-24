@@ -5,7 +5,7 @@ const veil = (el, a = 900, k = 'ee') => el.append(h('div.abs', { style: `left:0;
 const roof = (el) => el.append(h('div.abs', { style: `left:0;right:0;top:0;height:640px;background:linear-gradient(${NAVY} 0 500px,${NAVY}00)` }));
 const big = (el, s, y, size, o = {}) => txt(el, s, 0, y, size, { w: W, css: `text-shadow:0 ${Math.round(size * .055)}px 0 ${NAVY};` + (o.css || ''), ...o, ...(o.css ? { css: `text-shadow:0 ${Math.round(size * .055)}px 0 ${NAVY};` + o.css } : {}) });
 // ---------------------------------------------------------------- hook: three results, three numbers
-const h2 = T('h2') - .1, h3 = T('h3') - .1, h6 = T('h6') - .1, hit = E('h6') - .55, cr = hit - 1.38, g13 = T('g13') - .12;
+const h2 = T('h2') - .1, h3 = T('h3') - .1, h6 = T('h6') - .1, hit = E('h6') + .04, cr = hit - 1.38, g13 = T('g13') - .12;
 const head = (el, t0) => { const a = big(el, '3 تحديات لـ', 215, 92), b = big(el, 'Claude Opus 5.6', 312, 128, { c: 'var(--yel)', css: 'direction:ltr;letter-spacing:-1px;' }); return (t) => { if (t0 != null) { pop(a, t, t0 - .25); pop(b, t, t0 - .15); } }; };
 const count = (el, n, w, col, y, t0) => { const e = h('div.abs.d', { style: `left:0;width:${W}px;top:${y}px;text-align:center;white-space:nowrap`, html: `<span class="st" style="font-size:270px;color:${col};line-height:1;vertical-align:-34px">${n}</span><span class="st" style="font-size:128px;color:#fff5df;margin-right:34px">${w}</span>` }); el.append(e); return (t) => pop(e, t, t0); };
 sfx(.02, 'hit', .7); sfx(E('h1') - 1.0, 'pop', .9); sfx(h2, 'whoosh', .6); sfx(h2 + .42, 'shine', .9); sfx(E('h2') - .95, 'pop', .9); sfx(h3, 'whoosh', .6); sfx(E('h3') - 1.0, 'pop', .9);

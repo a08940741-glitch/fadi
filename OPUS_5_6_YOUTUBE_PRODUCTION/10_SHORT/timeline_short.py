@@ -2,7 +2,7 @@
 usage: python timeline_short.py   ->  timeline.json, SHORT.darija.srt"""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(H + '/../05_VIDEO_EDITING/timeline.json')); L0 = T['lines']
-ORDER = [('h1', .12), ('h2', .12), ('h3', .14), ('h6', .55), ('g13', .10), ('g14', .45), ('g15', .12), ('g16', .30), ('g17', .12), ('g18', .60), ('v1', 0)]     # line, silence after it
+ORDER = [('h1', .12), ('h2', .12), ('h3', .14), ('h6', 1.05), ('g13', .10), ('g14', .45), ('g15', .12), ('g16', .30), ('g17', .12), ('g18', .60), ('v1', 0)]     # line, silence after it
 t = .10; L = {}; caps = []
 for k, gap in ORDER:
     o = L0[k]; d = t - o['t0']; L[k] = {**o, 't0': round(t, 3), 't1': round(o['t1'] + d, 3)}
