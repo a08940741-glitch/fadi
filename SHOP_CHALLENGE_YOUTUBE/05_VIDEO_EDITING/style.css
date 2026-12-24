@@ -1,0 +1,21 @@
+/* the look of the shop: glazed green tiles, enamel signs in red and blue, barber pole stripes */
+:root{--green:#0f5a4b;--deep:#0a3d33;--night:#06241e;--red:#c8202f;--blue:#1d4e9e;--enamel:#fcfdfb;--ink:#11201c;--soft:#5b716a;--ok:#23a36b;--lamp:#ffc85e}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:var(--night)}
+body{font-family:Alexandria,sans-serif;color:var(--enamel);direction:rtl;-webkit-font-smoothing:antialiased}
+#stage,.sc,.fill{position:absolute;inset:0}.sc{overflow:hidden}.abs{position:absolute}
+.d{font-family:Marhey,Alexandria;font-weight:700;line-height:1.25}.mono{font-family:JB,monospace;direction:ltr;text-align:left}
+.vid{position:absolute;overflow:hidden;background:#06241e}.vid img{position:absolute;width:100%;height:100%;object-fit:cover;display:block}
+.wall{position:absolute;inset:-60px;background:url(tiles.svg) 0 0/1500px 1200px,#0f5a4b}
+.sign{position:absolute;background:var(--enamel);color:var(--red);border-radius:26px;box-shadow:inset 0 0 0 10px var(--enamel),inset 0 0 0 20px var(--blue),0 26px 44px #021a1599;text-align:center;font-family:Marhey;font-weight:700;white-space:nowrap}
+.sign small{display:block;font:500 40px/1.4 Alexandria;color:var(--blue)}
+.card{position:absolute;background:var(--enamel);color:var(--ink);border-radius:24px;box-shadow:0 26px 44px #021a1588}
+.code{position:absolute;background:#071c18;border-radius:18px;color:#dcebe5;font:500 25px/1.62 JB,monospace;direction:ltr;text-align:left;white-space:pre;overflow:hidden;box-shadow:0 26px 44px #021a1588}
+.stamp{position:absolute;font-family:Marhey;font-weight:700;border:10px solid;border-radius:22px;padding:0 40px 6px;line-height:1.45;white-space:nowrap;background:var(--enamel)}
+.tag{position:absolute;font-weight:500;font-size:25px;background:#06241eea;color:var(--enamel);padding:10px 22px 12px;border-radius:10px;white-space:nowrap}.tag b{color:var(--lamp);font-weight:700}
+.phone{position:absolute;background:#0c1110;border-radius:58px;padding:16px;box-shadow:0 34px 60px #021a15b0,inset 0 0 0 3px #3b4a46}.phone>div{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#e6eeea}.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.br{position:absolute;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 34px 60px #021a15a0}.br .top{height:46px;background:#dfe7e3;display:flex;align-items:center;gap:10px;padding:0 20px;direction:ltr}.br .top i{width:14px;height:14px;border-radius:50%;background:#a9bab4}.br .top b{margin-left:16px;background:#fff;border-radius:8px;font:500 18px Alexandria;color:#5b716a;padding:3px 20px 5px}.br .vid{top:46px;left:0;right:0;bottom:0}
+#cap{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;z-index:50}
+#cap div{background:#06241ef0;border-radius:16px;padding:9px 36px 15px;font-size:44px;font-weight:700;line-height:1.4;white-space:nowrap}
+#cap span{color:#8fb3a8}#cap span.on{color:#fff}
+#hud{position:absolute;top:40px;right:48px;display:flex;gap:12px;z-index:40}#hud div{width:58px;height:58px;border-radius:14px;background:#06241ecc;display:grid;place-items:center}#hud svg{width:34px;height:34px}
+#bug{position:absolute;top:44px;left:52px;z-index:40;font:700 22px Alexandria;letter-spacing:1.5px;color:#fffd;direction:ltr;text-shadow:0 1px 6px #000a}

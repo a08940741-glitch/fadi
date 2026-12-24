@@ -1,0 +1,10 @@
+def chair(loc, turn):
+    root = bpy.data.objects.new('chair', None); COL.objects.link(root); root.location = loc; obj('base', lathe('base', [(0, 0), (.34, 0), (.345, .015), (.33, .035), (.2, .06), (.1, .085), (.085, .12), (.08, .3), (.07, .31), (.06, .46), (0, .46)], 72), CHROME, loc)
+    p = root; soft('pan', .5, .5, .05, CHROME, (0, 0, .44), bev=.02, parent=p)
+    for i in range(5): soft('seat', .112, .54, .13, RED, ((i - 2) * .108, -.01, .485), bev=.045, parent=p)
+    b = bpy.data.objects.new('backrest', None); COL.objects.link(b); b.parent = p; b.location = (0, .24, .6); b.rotation_euler[0] = math.radians(-13)
+    for i in range(5): soft('back', .108, .12, .62, RED, ((i - 2) * .104, 0, 0), bev=.045, parent=b)
+    soft('shell', .50, .045, .56, CHROME, (0, .066, .03), bev=.021, parent=b); [tube('post', [(x, .02, .6), (x, .02, .76)], .011, CHROME, b, False) for x in (-.07, .07)]; soft('head', .27, .1, .15, RED, (0, 0, .72), bev=.045, parent=b)
+    for s in (-1, 1): soft('arm', .075, .4, .05, IVORY, (s * .335, -.02, .75), bev=.022, parent=p); tube('armt', [(s * .335, .15, .76), (s * .34, .16, .6), (s * .31, .1, .5), (s * .2, .04, .47)], .017, CHROME, p); tube('armf', [(s * .335, -.18, .76), (s * .34, -.2, .62), (s * .31, -.12, .5), (s * .2, -.04, .47)], .017, CHROME, p); tube('leg', [(s * .17, -.2, .46), (s * .18, -.36, .38), (s * .18, -.47, .2), (s * .17, -.6, .14)], .016, CHROME, p)
+    soft('foot', .42, .2, .022, CHROME, (0, -.6, .12), (math.radians(12), 0, 0), bev=.008, parent=p); [soft('rib', .36, .014, .012, BLACK, (0, -.6 + d, .146 + d * .2), (math.radians(12), 0, 0), bev=.004, parent=p) for d in (-.05, 0, .05)]
+    for f in range(0, S.frame_end + 2): root.rotation_euler[2] = turn(f / FPS); root.keyframe_insert('rotation_euler', index=2, frame=f)

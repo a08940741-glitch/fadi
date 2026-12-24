@@ -1,0 +1,9 @@
+@font-face{font-family:Marhey;font-weight:700;src:url(fonts/marhey-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+060C,U+061B,U+061F}
+@font-face{font-family:Marhey;font-weight:700;src:url(fonts/marhey-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026,U+2190-22FF}
+@font-face{font-family:Alexandria;font-weight:400;src:url(fonts/alexandria-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Alexandria;font-weight:400;src:url(fonts/alexandria-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026}
+@font-face{font-family:Alexandria;font-weight:500;src:url(fonts/alexandria-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Alexandria;font-weight:500;src:url(fonts/alexandria-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026}
+@font-face{font-family:Alexandria;font-weight:700;src:url(fonts/alexandria-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Alexandria;font-weight:700;src:url(fonts/alexandria-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026}
+@font-face{font-family:JB;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)}@font-face{font-family:JB;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}

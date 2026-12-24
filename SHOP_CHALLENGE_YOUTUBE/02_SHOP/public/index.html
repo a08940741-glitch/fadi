@@ -10,8 +10,8 @@
 <main id="flow"><form id="form" novalidate>
 <fieldset id="services"><legend>شنو بغيتي؟</legend><div id="svc"></div></fieldset>
 <fieldset id="when"><legend>فوقاش؟</legend><div id="days" class="days"></div><div id="times" aria-live="polite"></div></fieldset>
-<fieldset id="who"><legend>شكون؟</legend><label>السمية<input name="name" autocomplete="name" maxlength="40" required></label><label>التيليفون<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" dir="ltr" required></label><p id="error" role="alert"></p></fieldset>
-<div class="bar"><p id="sum">اختار الخدمة</p><button class="btn" id="go" disabled>شد الدور</button></div></form></main>
+<fieldset id="who"><legend>شكون؟</legend><label>السمية<input name="name" autocomplete="name" maxlength="40" required></label><label>التيليفون<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" dir="ltr" required></label></fieldset>
+<div class="bar"><p id="error" role="alert"></p><p id="sum">اختار الخدمة</p><button class="btn" id="go" disabled>شد الدور</button></div></form></main>
 <main id="done" hidden><div class="ticket" id="ticket" tabindex="-1"></div></main>
 <footer><h2>أوقات الخدمة</h2><dl id="hours"></dl></footer><noscript><p class="note">الحجز خاصو JavaScript يكون خدام.</p></noscript>
 <script type="module" src="app.js"></script></body></html>
