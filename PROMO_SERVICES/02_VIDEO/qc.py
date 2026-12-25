@@ -1,0 +1,12 @@
+"""Technical check of the promo.  python qc.py <video.mp4>"""
+import sys, json, re, subprocess, os; from concurrent.futures import ThreadPoolExecutor; V = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); TL = json.load(open(H + '/timeline.json')); D = TL['total']
+ff = lambda *a: subprocess.run(['ffmpeg', '-hide_banner', '-nostats', *a, '-f', 'null', '-'], capture_output=True, text=True).stderr
+P = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', V], capture_output=True, text=True).stdout); v, a = [next(s for s in P['streams'] if s['codec_type'] == k) for k in ('video', 'audio')]
+with ThreadPoolExecutor(3) as ex: au, vi, de = list(ex.map(lambda x: ff(*x), [('-i', V, '-vn', '-af', 'ebur128=peak=true,silencedetect=noise=-50dB:d=0.5'), ('-i', V, '-an', '-vf', 'scale=270:-1,blackdetect=d=0.15:pix_th=0.06:pic_th=0.985,freezedetect=n=0.0006:d=1.5'), ('-xerror', '-v', 'error', '-i', V)]))
+r = []; ok = lambda n, c, x='': r.append((bool(c), n, x)); fr = int(v['nb_read_packets']); T = au[-900:]; I, K = [float(re.search(p, T)[1]) for p in (r'I:\s+(-[\d.]+)', r'Peak:\s+(-?[\d.]+)')]; cp = TL['caps']
+ok('1080x1920, 30 fps, H.264 yuv420p', (v['width'], v['height'], v['avg_frame_rate'], v['codec_name'], v['pix_fmt']) == (1080, 1920, '30/1', 'h264', 'yuv420p')); ok('AAC stereo 48 kHz', (a['codec_name'], a['channels'], a['sample_rate']) == ('aac', 2, '48000')); ok('under 60 s', float(P['format']['duration']) < 60, P['format']['duration'])
+ok('frame count = timeline', abs(fr - D * 30) <= 1, f'{fr} / {D * 30:.0f}'); ok('sound and picture same length', abs(float(v['duration']) - float(a['duration'])) < .1, f"{v['duration']} / {a['duration']}"); ok('decodes without errors', not de.strip(), de[:200])
+ok('no black picture', 'black_start' not in vi); ok('no frozen picture over 1.5 s', 'freeze_start' not in vi, str(re.findall(r'freeze_(?:start|duration): ([\d.]+)', vi))); s = [m for m in re.findall(r'silence_end: ([\d.]+)', au) if float(m) < D - 1]; ok('no silent hole', not s, str(s))
+ok('loudness -14 +/- 1 LUFS', abs(I + 14) < 1, f'{I}'); ok('true peak under -1 dBTP', K <= -1, f'{K}'); ok('captions do not overlap', all(p['b'] <= c['a'] + .02 for p, c in zip(cp, cp[1:])))
+for o, n, x in r: print('PASS' if o else 'FAIL', '|', n, '|', x)
+print(sum(o for o, *_ in r), 'pass,', sum(not o for o, *_ in r), 'fail')
