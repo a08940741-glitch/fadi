@@ -5,7 +5,8 @@ rd = lambda p: open(p, encoding='utf-8').read()
 def wr(p, s): os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 def cp(a, b): os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copyfile(a, b)
 def one(s, a, b): assert s.count(a) == 1, (s.count(a), a); return s.replace(a, b)
-about = lambda s, x: re.sub(r'(</title>)', lambda m: m[1] + f'\n<meta name="claude:search" content="{x}">', s, count=1)
+PUBLIC = os.environ.get('PUBLIC')      # PUBLIC=1: the version for a normal web host, with the page that lists all four
+about = lambda s, x: s if PUBLIC else re.sub(r'(</title>)', lambda m: m[1] + f'\n<meta name="claude:search" content="{x}">', s, count=1)
 # game: one file; no viewport-fit, the page has no padding for the phone's top bar
 g = one(rd(A + '/01_CAR_GAME/dist/index.html'), ',viewport-fit=cover', ''); g = one(g, '</head>', '<style>@media(hover:none) and (pointer:coarse) and (orientation:portrait){.touch button{width:4.5em!important;height:4.5em!important}.touch [data-k=left]{left:.8em!important}.touch [data-k=right]{left:5.8em!important}.touch [data-k=up]{right:.8em!important}.touch [data-k=down]{right:5.8em!important}.touch [data-k=nitro]{right:.8em!important;bottom:7em!important}}</style></head>')   # upright phone: the four buttons no longer overlap
 wr(O + '/game/index.html', about(g, 'لعبة سيارات ثلاثية الأبعاد تُلعب في المتصفح، بلوحة المفاتيح أو باللمس. سيارة حمراء على طريق صحراوي بين الطاكسيات والكاميونات، مع نيترو ونقاط ودراهم، من الغروب إلى الليل. A 3D endless highway racing game.'))
@@ -24,4 +25,6 @@ cp(H + '/public/style.css', O + '/barber/style.css')
 for f in sorted(set(re.findall(r'fonts/[\w.-]+\.woff2|tiles\.svg', b + rd(H + '/public/style.css')))): cp(f'{H}/public/{f}', f'{O}/barber/{f}')
 # film
 cp(A + '/02_CINEMATIC_SCENE/output/THE_SPARK_1080p.mp4', O + '/film/the-spark.mp4'); cp(A + '/02_CINEMATIC_SCENE/output/shot_5.jpg', O + '/film/poster.jpg'); wr(O + '/film/index.html', rd(os.path.dirname(os.path.abspath(__file__)) + '/film.html'))
-for d in sorted(os.listdir(O)): fs = [os.path.join(p, f) for p, _, x in os.walk(f'{O}/{d}') for f in x]; print(d, len(fs), 'files', round(sum(map(os.path.getsize, fs)) / 1e6, 2), 'MB')
+if PUBLIC:
+    hub = os.path.dirname(os.path.abspath(__file__)) + '/hub'; [cp(f'{hub}/{f}', f'{O}/{f}') for f in os.listdir(hub)]; wr(O + '/.nojekyll', ''); f = O + '/film/index.html'; wr(f, re.sub(r'<meta name="claude:search"[^>]*>\n', '', rd(f)))
+for d in sorted(x for x in os.listdir(O) if os.path.isdir(f'{O}/{x}')): fs = [os.path.join(p, f) for p, _, x in os.walk(f'{O}/{d}') for f in x]; print(d, len(fs), 'files', round(sum(map(os.path.getsize, fs)) / 1e6, 2), 'MB')
