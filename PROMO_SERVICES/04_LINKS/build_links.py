@@ -12,6 +12,7 @@ wr(O + '/game/index.html', about(g, 'لعبة سيارات ثلاثية الأب
 # hotel: JPEG pictures only
 h = re.sub(r'<source[^>]*image/avif[^>]*>', '', rd(A + '/03_HOTEL_WEBSITE/index.html')); m = {'hero-1500.avif': 'hero.jpg'}
 h = re.sub(r'data-full="img/([^"]+)\.avif"', lambda k: f'data-full="img/{re.sub(r"-[0-9]+$", "", k[1])}.jpg"', h); assert 'avif' not in h, re.findall(r'.{60}avif.{20}', h)[:3]
+h = one(h, '<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"')   # a demo must not turn up in searches for a real hotel
 wr(O + '/hotel/index.html', about(h, 'موقع عربي تجريبي لفندق: غرف وأجنحة وخدمات ومعرض صور وطلب حجز يعرض ملخصاً ولا يُرسل شيئاً. صور مسبح ونخيل، وألوان تنتقل من الغروب إلى الليل. A demo hotel landing page with a gallery and a booking form.'))
 for f in ('app.js', 'style.css'): cp(f'{A}/03_HOTEL_WEBSITE/{f}', f'{O}/hotel/{f}')
 for f in sorted(set(re.findall(r'(?:img|fonts)/[\w.-]+', h + rd(A + '/03_HOTEL_WEBSITE/style.css')))): cp(f'{A}/03_HOTEL_WEBSITE/{f}', f'{O}/hotel/{f}')
