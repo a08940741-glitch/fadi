@@ -1,5 +1,5 @@
 """The set of «حلاق الدرب» (a fictional barber shop): render settings, materials, room, chair, counter, tools, phone, camera.
-Shared by ad.py (shots 1-3) and crowd.py (shot 4). No downloaded models or footage.
+Shared by shots.py (shots 1-3) and crowd.py (shot 4). No downloaded models or footage.
 usage of both: python <script> <shot> <first> <last> <out_dir> [width] [samples] [step]"""
 import bpy, sys, math, random, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mathutils import Vector; import kit3d as K
 SHOT, F0, F1, OUT = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), os.path.abspath(sys.argv[4]); W = int(sys.argv[5]) if len(sys.argv) > 5 else 1280; SPP = int(sys.argv[6]) if len(sys.argv) > 6 else 24; STEP = int(sys.argv[7]) if len(sys.argv) > 7 else 1
