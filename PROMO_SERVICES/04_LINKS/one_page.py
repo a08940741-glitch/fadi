@@ -28,3 +28,6 @@ back.addEventListener('click', () => { location.hash = ''; });
 addEventListener('hashchange', show); show();
 }</script></body>''')
 open(f, 'w', encoding='utf-8').write(s)
+# a lighter film for phones: 7 MB instead of 31, same picture size
+import subprocess
+m = sys.argv[1] + '/film/the-spark.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', m, '-c:v', 'libx264', '-crf', '25', '-maxrate', '5M', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', m + '.tmp.mp4'], check=True); os.replace(m + '.tmp.mp4', m)
