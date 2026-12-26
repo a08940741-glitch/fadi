@@ -1,0 +1,21 @@
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2010-2026}
+:root{--navy:#0f2744;--blue:#1d4ed8;--sky:#3b82f6;--red:#d5203a;--paper:#fffdf6;--ice:#e4edff}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+body{font-family:Plex,sans-serif;color:#fff;direction:rtl;-webkit-font-smoothing:antialiased}
+#stage,.sc,.fill{position:absolute;inset:0}#stage{overflow:hidden;contain:strict}.sc{overflow:hidden}.abs{position:absolute}
+.l{font-weight:700;line-height:1.2;white-space:nowrap}
+.pill{position:absolute;border-radius:99px;font-weight:700;white-space:nowrap}
+.phone{position:absolute;background:#0a1424;border-radius:82px;padding:20px;box-shadow:0 60px 110px #0f274466,inset 0 0 0 4px #3a5276}.phone>div{position:relative;width:100%;height:100%;border-radius:64px;overflow:hidden;background:#fff}.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page{position:absolute;left:0;top:0;width:720px;height:860px;background:var(--paper);color:var(--navy);text-align:center;border-radius:0 0 26px 26px;overflow:hidden}
+.page .m{position:absolute;left:0;right:0;top:0;height:216px;padding-top:74px;background:var(--red);color:#fff;font-size:86px;font-weight:700;line-height:1.3;white-space:nowrap}
+.page .d{position:absolute;left:0;right:0;top:214px;font-size:470px;font-weight:700;line-height:1;direction:ltr;letter-spacing:-14px;padding-top:34px}
+.page .w{position:absolute;left:0;right:0;bottom:26px;font-size:62px;font-weight:600;line-height:1.3;color:#52637a}
+.slip{position:absolute;background:#fff;color:var(--navy);border-radius:30px;padding:22px 34px 28px;font-weight:700;font-size:44px;line-height:1.4;white-space:nowrap;box-shadow:0 24px 50px #0005}.slip small{display:block;font-weight:500;font-size:38px;color:#52637a}
+#cap{position:absolute;left:0;right:0;top:1370px;height:220px;display:flex;justify-content:center;align-items:center;z-index:50}
+#cap div{max-width:1010px;white-space:nowrap;text-align:center;font-size:78px;font-weight:700;line-height:1.35;background:#0f2744f5;border-radius:44px;padding:12px 52px 26px}
+#cap div:empty{display:none}#cap span{color:#ffffff}#cap span.on{color:#8fc0ff}
