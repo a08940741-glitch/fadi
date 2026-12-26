@@ -1,5 +1,5 @@
-"""The narration, one sentence at a time, with the start and end of every word.   usage: python voice.py [folder]
-Voice: ar-MA-JamalNeural (Microsoft Edge read-aloud). To use another recording, put its sentences in this folder as a1.mp3 ... e2.mp3 and edit words.json."""
+"""The narration, one sentence at a time, with the start and end of every word.   First version of the voice, replaced by VOICE_ANAS.mp3.   usage: python voice.py [folder]
+Voice: ar-MA-JamalNeural (Microsoft Edge read-aloud)."""
 import sys, os, json, asyncio, re
 if os.environ.get('SSL_CERT_FILE'): import certifi; certifi.where = lambda: os.environ['SSL_CERT_FILE']
 import edge_tts; O = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))

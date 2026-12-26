@@ -1,7 +1,6 @@
 """Where every sentence of the narration sits in the film.   usage: python timeline.py  ->  timeline.json, ../03_FINAL/WASLA.srt"""
-import json, os; H = os.path.dirname(os.path.abspath(__file__)); WD = json.load(open(H + '/../01_VOICE/words.json')); PRE, TAIL = .05, 2.9
-GAP = {'a1': .2, 'a2': .42, 'a3': .3, 'b1': .55, 'c1': .5, 'd1': .4, 'e1': .5, 'e2': .3}      # pause before each sentence
-CUT = {'a1': (1.12, 1.57)}                                                                    # a pause of the recording made shorter
+import json, os; H = os.path.dirname(os.path.abspath(__file__)); WD = json.load(open(H + '/../01_VOICE/words.json')); TAIL = 2.9      # sentences and words of 01_VOICE/VOICE_ANAS.mp3
+GAP = {'a1': .22, 'a2': .4, 'a3': .32, 'b1': 1.0, 'c1': .48, 'd1': .36, 'e1': .45, 'e2': .32}      # pause before each sentence
 # phrase: sentence, first word, last word (exclusive), text; * = the words are already the picture itself, no caption
 P = """a1 a1 0 1 *أصدقائي...
 n1 a1 1 3 *لا تنسوا!
@@ -23,12 +22,12 @@ e1 e1 0 3 *فاتح يناير قريب.
 e2 e2 0 2 *سجّل الآن،
 e3 e2 2 5 *وكن أنت الأول!"""
 clip, t = {}, 0
-for s, w in WD.items():
-    c = CUT.get(s, (99, 99)); a, z = w[0][0] - PRE, w[-1][1] + .22; t += GAP[s]; clip[s] = {'at': round(t - PRE, 3), 'from': a, 'to': z, 'cut': c}; t += z - a - PRE - (c[1] - c[0] if c[0] < 99 else 0) - .22
-at = lambda s, x: clip[s]['at'] + x - clip[s]['from'] - (clip[s]['cut'][1] - clip[s]['cut'][0] if x > clip[s]['cut'][0] else 0)
+for s, d in WD.items():
+    w = d['words']; t += GAP[s]; clip[s] = {'at': round(t - (w[0][0] - d['from']), 3), 'from': d['from'], 'to': d['to']}; t += w[-1][1] - w[0][0]
+at = lambda s, x: clip[s]['at'] + x - clip[s]['from']
 TOTAL = round(round((t + TAIL) * 30) / 30, 3); L, caps, srt = {}, [], []; R = [l.split(' ', 4) for l in P.split('\n')]
 for i, (k, s, a, b, x) in enumerate(R):
-    w = [[round(at(s, q[0]), 3), round(at(s, q[1]), 3)] for q in WD[s][int(a):int(b)]]; L[k] = {'t0': w[0][0], 't1': w[-1][1], 'w': [q[0] for q in w]}
+    w = [[round(at(s, q[0]), 3), round(at(s, q[1]), 3)] for q in WD[s]['words'][int(a):int(b)]]; L[k] = {'t0': w[0][0], 't1': w[-1][1], 'w': [q[0] for q in w]}
 for i, (k, s, a, b, x) in enumerate(R):
     l = L[k]; nx = L[R[i + 1][0]]['t0'] if i + 1 < len(R) else TOTAL; srt.append((l['t0'], min(l['t1'] + .35, nx - .03), x.lstrip('*').replace('|', '')))
     if x[0] != '*':
