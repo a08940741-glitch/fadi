@@ -1,0 +1,24 @@
+"""Original music for the five reels: the synthesised Moroccan pop band of the earlier films, with a tempo, chords and a tune of its own for each one."""
+import os, sys; H_ = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, H_ + '/../../PROMO_SERVICES/02_VIDEO'); import promo_music as B_; from promo_music import *
+m_, M_ = (0, 3, 7, 12), (0, 4, 7, 12); ch = lambda r, q, inv=0: tuple(r + x for x in q)
+def prog(*L): return [(ch(r, q), b) for r, q, b in L]
+SET = {  # tempo, bright chords, tense chords, tune (sixteenth, note, length) for each of the four chords
+ 1: (124, prog((60, M_, 36), (65, M_, 41), (57, m_, 45), (55, M_, 43)), prog((57, m_, 45), (62, m_, 38), (57, m_, 45), (64, M_, 40)), [[(0, 79, 1), (2, 79, 1), (3, 84, 3)], [(0, 81, 2), (3, 77, 1), (4, 81, 3)], [(0, 76, 1), (2, 76, 1), (3, 81, 3)], [(0, 83, 2), (3, 79, 1), (4, 74, 3)]]),
+ 2: (112, prog((57, m_, 45), (65, M_, 41), (60, M_, 36), (55, M_, 43)), prog((57, m_, 45), (58, M_, 46), (57, m_, 45), (56, M_, 44)), [[(0, 81, 3), (4, 84, 2), (6, 83, 2)], [(0, 81, 4), (4, 77, 3)], [(0, 79, 3), (4, 84, 3)], [(0, 83, 2), (2, 81, 2), (4, 79, 3)]]),
+ 3: (128, prog((62, m_, 38), (60, M_, 36), (58, M_, 46), (60, M_, 36)), prog((62, m_, 38), (63, M_, 39), (62, m_, 38), (57, M_, 45)), [[(0, 81, 1), (1, 82, 1), (2, 81, 2), (4, 77, 3)], [(0, 79, 2), (3, 76, 1), (4, 79, 3)], [(0, 77, 1), (1, 79, 1), (2, 77, 2), (4, 74, 3)], [(0, 76, 2), (2, 79, 2), (4, 84, 3)]]),
+ 4: (106, prog((64, m_, 40), (60, M_, 36), (55, M_, 43), (62, M_, 38)), prog((64, m_, 40), (65, M_, 41), (64, m_, 40), (59, M_, 47)), [[(0, 83, 2), (2, 79, 1), (3, 83, 1), (4, 88, 3)], [(0, 84, 2), (3, 83, 1), (4, 79, 3)], [(0, 83, 2), (2, 79, 2), (4, 74, 3)], [(0, 78, 2), (2, 81, 2), (4, 86, 3)]]),
+ 5: (118, prog((65, M_, 41), (62, m_, 38), (58, M_, 46), (60, M_, 36)), prog((62, m_, 38), (58, M_, 46), (55, m_, 43), (57, M_, 45)), [[(0, 84, 2), (3, 81, 1), (4, 77, 3)], [(0, 81, 2), (3, 77, 1), (4, 74, 3)], [(0, 82, 1), (1, 81, 1), (2, 77, 2), (4, 82, 3)], [(0, 79, 2), (3, 84, 1), (4, 84, 3)]])}
+def build(TL):
+    n_, L, total = TL['film'], TL['lines'], TL['total']; bpm, up, low, hook = SET[n_]; B_.S16 = 15 / bpm; B_.CH = {'up': up, 'low': low}; B_.HOOK = hook
+    t = lambda k: L[k]['t0'] - .2; w = lambda k, i: L[k]['w'][i]; b, r = Buf(total + 1), Buf(total + 1); P = lambda a, z, p, v=1., mode='up', **k: part(b, r, a, z, p, v, mode, **k); last = list(L)[-1]; z = L[last]['t1'] + .45
+    if n_ == 1: P(0, w('a1', 2), 'XGPL', 1.05, 'low', fill=False); P(w('a1', 2), t('a2'), 'KCP', .9, 'low', fill=False); P(t('a2'), t('b1'), 'KCSQGTW', 1.1); P(t('b1'), t('c1'), 'KSGTL', 1.05); P(t('c1'), t('d1'), 'KCSDGTO', 1.05); P(t('d1'), z, 'KCSQGTWP', 1.08)
+    if n_ == 2: P(w('a1', 3), t('b1'), 'KGP', 1.05, 'low', fill=False); P(t('b1'), t('c1'), 'XGLP', 1.05, 'low'); P(t('c1'), t('c2'), 'KCSGTL', 1.05); P(t('c2'), t('d1'), 'KCSQGTO', 1.05); P(t('d1'), z, 'KCSQGTWP', 1.08)
+    if n_ == 3: P(0, t('b1'), 'KCSDG', 1.1, 'low'); P(t('b1'), t('c1'), 'KGXP', 1.05, 'low'); P(t('c1'), t('c2'), 'KCSGTL', 1.05); P(t('c2'), t('d1'), 'KCSQGTW', 1.05); P(t('d1'), t('d2'), 'XGP', 1.05, 'low', fill=False); P(t('d2'), z, 'KCSQGTWP', 1.08)
+    if n_ == 4: P(0, t('b1'), 'KDQGO', 1.1, 'low'); P(t('b1'), t('c1'), 'XGLP', 1.05, 'low'); P(t('c1'), t('d1'), 'KCSQGTL', 1.05); P(t('d1'), z, 'KCSDGTWP', 1.08)
+    if n_ == 5: P(0, w('a1', 4), 'KCSGTL', 1.1, fill=False); P(w('a1', 4) + .5, t('b1'), 'X', 1., fill=False); P(t('b1'), t('b2'), 'KDGP', 1.08, 'low'); P(t('b2'), w('b2', 3), 'XP', 1.05, 'low', fill=False); P(t('c1'), t('c2'), 'KCSGTL', 1.05); P(t('c2'), t('d1'), 'KCSQGTO', 1.05); P(t('d1'), z, 'KCSQGTWP', 1.08)
+    c, rt = up[0]; r.add(z, pad([f(x) for x in (rt + 12, *c)], total - z, 1, 6, .01, (total - z) * .8), .55); b.add(z, k_(1.), .8); b.add(z, c_(), .45); b.add(z, g_(rt, 1.4), .8); [r.add(z + i * .06, l_(x + 12), .26, .2) for i, x in enumerate(c)]
+    N = int(total * SR); y = reverb(b.a[:N].astype(float), .5, .08, 6000)[:N] + reverb(r.a[:N].astype(float), 1.5, .24, 5200)[:N]; e = int(.4 * SR); y[-e:] *= np.linspace(1, 0, e)[:, None] ** 1.5; return y
+def extra(S):
+    """phone ring, vibration, coin"""
+    t = T(1.0); g = (np.sin(2 * np.pi * 1318 * t) + .6 * np.sin(2 * np.pi * 1661 * t) + .25 * np.sin(2 * np.pi * 2637 * t)) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 11 * t))); g = filt(g, 'low', 5200); S['ring'] = env(np.concatenate([g[:int(.46 * SR)], np.zeros(int(.12 * SR)), g[:int(.46 * SR)]]), .005, .04) * .34
+    u = T(.62); S['buzz'] = env((np.sin(2 * np.pi * 152 * u) + .5 * np.sign(np.sin(2 * np.pi * 152 * u))) * (.75 + .25 * np.sin(2 * np.pi * 26 * u)), .02, .06) * .3; c = T(.5); S['coin'] = env(np.where(c < .07, np.sin(2 * np.pi * 1976 * c), np.sin(2 * np.pi * 2637 * c)) * np.exp(-c * 9) + .3 * np.sin(2 * np.pi * 5274 * c) * np.exp(-c * 16), .002, .05) * .4; return S
